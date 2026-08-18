@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DigitalCore</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<main class="container">
+
+    <header>
+
+        <div class="brand">
+            DIGITAL<span>CORE</span>
+        </div>
+
+        <p>
+            Motor de conversión numérica y arquitectura digital
+        </p>
+
+    </header>
+
+
+    <section class="card">
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="tag">
+                    01
+                </span>
+
+                <h2>
+                    Conversión de registros
+                </h2>
+
+            </div>
+
+            <span class="status">
+                ● MOTOR ACTIVO
+            </span>
+
+        </div>
+
+
+        <form method="POST">
+
+            <div class="grid">
+
+                <label>
+
+                    Número
+
+                    <input
+                        type="text"
+                        name="numero"
+                        placeholder="Ej. 101101"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Base de entrada
+
+                    <select name="base">
+
+                        <option value="binario">
+                            Binario — Base 2
+                        </option>
+
+                        <option value="octal">
+                            Octal — Base 8
+                        </option>
+
+                        <option value="decimal"
+                                selected>
+                            Decimal — Base 10
+                        </option>
+
+                        <option value="hexadecimal">
+                            Hexadecimal — Base 16
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Tamaño de palabra
+
+                    <select name="bits">
+
+                        <option value="8">
+                            8 bits — Byte
+                        </option>
+
+                        <option value="16">
+                            16 bits — Word
+                        </option>
+
+                        <option value="32">
+                            32 bits — DWord
+                        </option>
+
+                        <option value="64">
+                            64 bits — QWord
+                        </option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+
+            <button type="submit">
+                CONVERTIR REGISTRO →
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+        <div class="error">
+
+            ⚠ {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        {% if resultado %}
+
+        <div class="results">
+
+            <div class="result">
+
+                <small>
+                    BASE 2 · BINARIO
+                </small>
+
+                <strong>
+                    {{ resultado.binario }}
+                </strong>
+
+            </div>
+
+
+            <div class="result">
+
+                <small>
+                    BASE 8 · OCTAL
+                </small>
+
+                <strong>
+                    {{ resultado.octal }}
+                </strong>
+
+            </div>
+
+
+            <div class="result">
+
+                <small>
+                    BASE 10 · DECIMAL
+                </small>
+
+                <strong>
+                    {{ resultado.decimal }}
+                </strong>
+
+            </div>
+
+
+            <div class="result">
+
+                <small>
+                    BASE 16 · HEXADECIMAL
+                </small>
+
+                <strong>
+                    {{ resultado.hexadecimal }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="card">
+
+        <div class="section-title">
+
+            <div>
+
+                <span class="tag">
+                    02
+                </span>
+
+                <h2>
+                    ALU · Operaciones lógicas
+                </h2>
+
+            </div>
+
+            <span class="status">
+                BITWISE
+            </span>
+
+        </div>
+
+
+        <form action="/alu"
+              method="POST">
+
+            <div class="grid">
+
+                <label>
+
+                    Registro A
+
+                    <input
+                        type="text"
+                        name="alu_a"
+                        placeholder="1010"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Registro B
+
+                    <input
+                        type="text"
+                        name="alu_b"
+                        placeholder="1100"
+                        required>
+
+                </label>
+
+
+                <label>
+
+                    Operación
+
+                    <select name="operacion">
+
+                        <option value="AND">
+                            AND
+                        </option>
+
+                        <option value="OR">
+                            OR
+                        </option>
+
+                        <option value="XOR">
+                            XOR
+                        </option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+
+            <button type="submit">
+                EJECUTAR ALU →
+            </button>
+
+        </form>
+
+
+        {% if alu_resultado %}
+
+        <div class="alu-result">
+
+            <small>
+                RESULTADO · {{ operacion }}
+            </small>
+
+            <strong>
+                {{ alu_resultado }}
+            </strong>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <footer>
+
+        <span>
+            Electrónica Digital · Ingeniería de Sistemas
+        </span>
+
+        <span>
+            Base 2 · Base 8 · Base 10 · Base 16
+        </span>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>
